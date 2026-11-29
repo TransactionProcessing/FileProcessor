@@ -91,12 +91,11 @@ public class Program
         {
             throw new InvalidOperationException("Configure ASPNETCORE_URLS or urls before starting FileProcessor.");
         }
-        builder.WebHost.UseUrls(urls);
-        builder.WebHost.UseKestrel();
-        if (builder.Configuration.GetSection("ServiceOptions:KestrelOptions").Exists())
-        {
-            builder.WebHost.ConfigureTransactionProcessingHttps();
-        }
+        builder.WebHost.ConfigureTransactionProcessingHttps();
+        builder.WebHost.ConfigureKestrel(options => {
+            options.Limits.MaxRequestBodySize = UploadFileSettings.GetMaximumMultipartRequestSizeBytes();
+            options.ListenAnyIP(5009, listenOptions => listenOptions.UseHttps());
+        });
 
         if (builder.Configuration.GetSection("SentryConfiguration").Exists() && builder.Environment.IsDevelopment() == false)
         {
@@ -111,11 +110,6 @@ public class Program
                 options.Release = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "unknown";
             });
         }
-
-        builder.WebHost.ConfigureKestrel(serverOptions =>
-        {
-            serverOptions.Limits.MaxRequestBodySize = UploadFileSettings.GetMaximumMultipartRequestSizeBytes();
-        });
 
         WebApplication app = builder.Build();
         StringSerialiser.Initialise(app.Services.GetRequiredService<IStringSerialiser>());

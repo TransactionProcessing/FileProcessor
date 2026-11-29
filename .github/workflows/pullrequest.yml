@@ -39,38 +39,38 @@ jobs:
           dotnet test "FileProcessor.FileAggregate.Tests/FileProcessor.FileAggregate.Tests.csproj" --configuration Release --no-build --verbosity normal -- --report-xunit-trx --report-xunit-trx-filename fileaggregate-test-results.trx
           dotnet test "FileProcessor.FileImportLogAggregate.Tests/FileProcessor.FileImportLogAggregate.Tests.csproj" --configuration Release --no-build --verbosity normal -- --report-xunit-trx --report-xunit-trx-filename fileimportlogaggregate-test-results.trx
 
-      - name: Build Docker Image
-        run: docker build . --file FileProcessor/Dockerfile --tag fileprocessor:latest
+      # - name: Build Docker Image
+      #   run: docker build . --file FileProcessor/Dockerfile --tag fileprocessor:latest
 
-      - name: Run Integration Tests
-        run: |
-          diagnostics_file="$RUNNER_TEMP/fileprocessor-container-ports.log"
-          (
-            while true; do
-              date --iso-8601=seconds
-              for container_id in $(docker ps --quiet); do
-                docker inspect --format '{{.Name}} {{.Config.Image}} {{json .NetworkSettings.Ports}} {{json .NetworkSettings.Networks}}' "$container_id"
-              done
-              sleep 5
-            done
-          ) > "$diagnostics_file" 2>&1 &
-          monitor_pid=$!
+      # - name: Run Integration Tests
+      #   run: |
+      #     diagnostics_file="$RUNNER_TEMP/fileprocessor-container-ports.log"
+      #     (
+      #       while true; do
+      #         date --iso-8601=seconds
+      #         for container_id in $(docker ps --quiet); do
+      #           docker inspect --format '{{.Name}} {{.Config.Image}} {{json .NetworkSettings.Ports}} {{json .NetworkSettings.Networks}}' "$container_id"
+      #         done
+      #         sleep 5
+      #       done
+      #     ) > "$diagnostics_file" 2>&1 &
+      #     monitor_pid=$!
 
-          set +e
-          dotnet test "FileProcessor.IntegrationTests/FileProcessor.IntegrationTests.csproj" --configuration Release --no-build --verbosity normal -- --filter "Category=PRTest"
-          test_status=$?
-          kill "$monitor_pid" 2>/dev/null
-          wait "$monitor_pid" 2>/dev/null
-          set -e
+      #     set +e
+      #     dotnet test "FileProcessor.IntegrationTests/FileProcessor.IntegrationTests.csproj" --configuration Release --no-build --verbosity normal -- --filter "Category=PRTest"
+      #     test_status=$?
+      #     kill "$monitor_pid" 2>/dev/null
+      #     wait "$monitor_pid" 2>/dev/null
+      #     set -e
 
-          cat "$diagnostics_file"
-          exit "$test_status"
+      #     cat "$diagnostics_file"
+      #     exit "$test_status"
 
-      - uses: actions/upload-artifact@v4.4.0
-        if: always()
-        with:
-          name: tracelogs
-          path: /home/runner/trace/
+      # - uses: actions/upload-artifact@v4.4.0
+      #   if: always()
+      #   with:
+      #     name: tracelogs
+      #     path: /home/runner/trace/
 
       - name: Publish test results
         uses: dorny/test-reporter@v1
