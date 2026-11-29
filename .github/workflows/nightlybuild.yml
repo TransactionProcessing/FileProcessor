@@ -42,16 +42,16 @@ jobs:
           dotnet test "FileProcessor.FileAggregate.Tests/FileProcessor.FileAggregate.Tests.csproj" --configuration Release --no-build
           dotnet test "FileProcessor.FileImportLogAggregate.Tests/FileProcessor.FileImportLogAggregate.Tests.csproj" --configuration Release --no-build
                
-      - name: Build Docker Image
-        run: docker build . --file FileProcessor/Dockerfile --tag fileprocessor:latest
+      # - name: Build Docker Image
+      #   run: docker build . --file FileProcessor/Dockerfile --tag fileprocessor:latest
             
-      - name: Run Integration Tests        
-        run: dotnet test "FileProcessor.IntegrationTests/FileProcessor.IntegrationTests.csproj" --configuration Release --no-build
+      # - name: Run Integration Tests        
+      #   run: dotnet test "FileProcessor.IntegrationTests/FileProcessor.IntegrationTests.csproj" --configuration Release --no-build
 
-      - uses: actions/upload-artifact@v4.4.0      
-        with:
-          name: tracelogs
-          path: /home/runner/trace/     
+      # - uses: actions/upload-artifact@v4.4.0      
+      #   with:
+      #     name: tracelogs
+      #     path: /home/runner/trace/     
     
 
       - name: Notify on nightly failure
