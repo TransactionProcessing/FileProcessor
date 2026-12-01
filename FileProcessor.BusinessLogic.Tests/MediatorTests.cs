@@ -55,7 +55,7 @@ namespace FileProcessor.BusinessLogic.Tests
             services.IncludeRegistry<MediatorRegistry>();
             services.IncludeRegistry(new DomainEventHandlerRegistry(configuration));
             services.IncludeRegistry(new RepositoryRegistry(configuration, hostingEnvironment.Instance()));
-            services.IncludeRegistry(new MiddlewareRegistry(configuration));
+            services.IncludeRegistry(new MiddlewareRegistry(configuration,hostingEnvironment.Instance()));
             services.IncludeRegistry<FileRegistry>();
             services.IncludeRegistry<MiscRegistry>();
             services.IncludeRegistry<ClientRegistry>();
