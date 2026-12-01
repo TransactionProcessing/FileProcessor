@@ -79,7 +79,7 @@ public class Program
             services.IncludeRegistry<MediatorRegistry>();
             services.IncludeRegistry(new DomainEventHandlerRegistry(builder.Configuration));
             services.IncludeRegistry(new RepositoryRegistry(builder.Configuration, builder.Environment));
-            services.IncludeRegistry(new MiddlewareRegistry(builder.Configuration));
+            services.IncludeRegistry(new MiddlewareRegistry(builder.Configuration, builder.Environment));
             services.IncludeRegistry<FileRegistry>();
             services.IncludeRegistry<MiscRegistry>();
             services.IncludeRegistry<ClientRegistry>();

@@ -1,7 +1,9 @@
 using HealthMonitoring.Client;
 using KurrentDB.Client;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.OpenApi;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 using TransactionProcessing.ApiDefaults;
 
 namespace FileProcessor.Bootstrapper
@@ -32,18 +34,25 @@ namespace FileProcessor.Bootstrapper
         /// <summary>
         /// Initializes a new instance of the <see cref="MiddlewareRegistry"/> class.
         /// </summary>
-        public MiddlewareRegistry(IConfiguration configuration)
+        public MiddlewareRegistry(IConfiguration configuration, IWebHostEnvironment environment)
         {
             String eventStoreConnectionString = ConfigurationReader.GetValue("EventStoreSettings", "ConnectionString");
 
             KurrentDBClientSettings eventStoreClientSettings = KurrentDBClientSettings.Create(eventStoreConnectionString);
 
-            this.AddHealthChecks().AddEventStore(eventStoreClientSettings,
+            IHealthChecksBuilder healthChecks = this.AddHealthChecks().AddEventStore(eventStoreClientSettings,
                                                  userCredentials: eventStoreClientSettings.DefaultCredentials,
                                                  name:"Eventstore",
                                                  failureStatus:HealthStatus.Unhealthy,
-                                                 tags:new[] {"db", "eventstore"}).AddTransactionProcessorService()
-                .AddSecurityService(this.ApiEndpointHttpHandler);
+                                                 tags:new[] {"db", "eventstore"});
+
+            if (environment.IsEnvironment("IntegrationTest")) {
+                healthChecks.AddTransactionProcessorService(this.ApiEndpointHttpHandler)
+                            .AddSecurityService(this.ApiEndpointHttpHandler);
+            }
+            else {
+                healthChecks.AddTransactionProcessorService().AddSecurityService();
+            }
             
             this.AddAuthentication(options =>
             {
@@ -110,18 +119,15 @@ namespace FileProcessor.Bootstrapper
         /// </summary>
         /// <param name="serviceProvider">The service provider.</param>
         /// <returns></returns>
-        private HttpClientHandler ApiEndpointHttpHandler(IServiceProvider serviceProvider)
-        {
-            return new HttpClientHandler
-                   {
-                       ServerCertificateCustomValidationCallback = (message,
-                                                                    cert,
-                                                                    chain,
-                                                                    errors) =>
-                                                                   {
-                                                                       return true;
-                                                                   }
-                   };
+        private HttpClientHandler ApiEndpointHttpHandler(IServiceProvider serviceProvider) {
+            return new HttpClientHandler {
+                ServerCertificateCustomValidationCallback = (message,
+                                                             cert,
+                                                             chain,
+                                                             errors) => {
+                                                                 return true;
+                                                             }
+            };
         }
 
         #endregion
