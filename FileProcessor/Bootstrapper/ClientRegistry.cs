@@ -22,10 +22,13 @@ public class ClientRegistry : ServiceRegistry
     /// <summary>
     /// Initializes a new instance of the <see cref="ClientRegistry"/> class.
     /// </summary>
-    public ClientRegistry(IHostEnvironment environment) {
+    public ClientRegistry() : this(false) { }
+
+    public ClientRegistry(IHostEnvironment environment) : this(environment.IsEnvironment("IntegrationTest")) { }
+
+    private ClientRegistry(Boolean isIntegrationTestEnvironment) {
         this.AddHttpContextAccessor();
-        Boolean httpClientIgnoreCertificateErrors =
-            environment.IsEnvironment("IntegrationTest") &&
+        Boolean httpClientIgnoreCertificateErrors = isIntegrationTestEnvironment &&
             ConfigurationReader.GetValueOrDefault<Boolean>("AppSettings", "HttpClientIgnoreCertificateErrors", false);
         this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>(ignoreCertificateErrors: httpClientIgnoreCertificateErrors);
         this.RegisterHttpClient<ITransactionProcessorClient, TransactionProcessorClient>();
