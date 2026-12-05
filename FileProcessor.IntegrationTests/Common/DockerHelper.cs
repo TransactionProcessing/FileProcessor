@@ -77,6 +77,7 @@ namespace FileProcessor.IntegrationTests.Common
         {
             this.AdditionalVariables[ContainerType.FileProcessor] = new Dictionary<String, String>
             {
+                ["ASPNETCORE_ENVIRONMENT"] = "IntegrationTest",
                 ["AppSettings:HttpClientIgnoreCertificateErrors"] = "true"
             };
 
