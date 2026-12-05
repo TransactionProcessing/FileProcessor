@@ -5,6 +5,7 @@ namespace FileProcessor.Bootstrapper;
 
 using Lamar;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using SecurityService.Client;
 using TransactionProcessing.Shared.General;
 using TransactionProcessing.Shared.Serialisation;
@@ -21,9 +22,15 @@ public class ClientRegistry : ServiceRegistry
     /// <summary>
     /// Initializes a new instance of the <see cref="ClientRegistry"/> class.
     /// </summary>
-    public ClientRegistry() {
+    public ClientRegistry() : this(false) { }
+
+    public ClientRegistry(IHostEnvironment environment) : this(environment.IsEnvironment("IntegrationTest")) { }
+
+    private ClientRegistry(Boolean isIntegrationTestEnvironment) {
         this.AddHttpContextAccessor();
-        this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>();
+        Boolean httpClientIgnoreCertificateErrors = isIntegrationTestEnvironment &&
+            ConfigurationReader.GetValueOrDefault<Boolean>("AppSettings", "HttpClientIgnoreCertificateErrors", false);
+        this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>(ignoreCertificateErrors: httpClientIgnoreCertificateErrors);
         this.RegisterHttpClient<ITransactionProcessorClient, TransactionProcessorClient>();
 
         Func<String, String> resolver(IServiceProvider container) => serviceName => { return ConfigurationReader.GetBaseServerUri(serviceName).OriginalString; };

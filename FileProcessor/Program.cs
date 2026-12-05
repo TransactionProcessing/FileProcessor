@@ -82,7 +82,7 @@ public class Program
             services.IncludeRegistry(new MiddlewareRegistry(builder.Configuration, builder.Environment));
             services.IncludeRegistry<FileRegistry>();
             services.IncludeRegistry<MiscRegistry>();
-            services.IncludeRegistry<ClientRegistry>();
+            services.IncludeRegistry(new ClientRegistry(builder.Environment));
             services.IncludeRegistry<SerialiserRegistry>();
         });
 
