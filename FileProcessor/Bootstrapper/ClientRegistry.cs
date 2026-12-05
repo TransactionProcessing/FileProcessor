@@ -23,7 +23,10 @@ public class ClientRegistry : ServiceRegistry
     /// </summary>
     public ClientRegistry() {
         this.AddHttpContextAccessor();
-        this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>();
+        Boolean httpClientIgnoreCertificateErrors =
+            String.Equals(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT"), "IntegrationTest", StringComparison.OrdinalIgnoreCase) &&
+            ConfigurationReader.GetValueOrDefault<Boolean>("AppSettings", "HttpClientIgnoreCertificateErrors", false);
+        this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>(ignoreCertificateErrors: httpClientIgnoreCertificateErrors);
         this.RegisterHttpClient<ITransactionProcessorClient, TransactionProcessorClient>();
 
         Func<String, String> resolver(IServiceProvider container) => serviceName => { return ConfigurationReader.GetBaseServerUri(serviceName).OriginalString; };
