@@ -73,28 +73,15 @@ namespace FileProcessor.IntegrationTests.Common
             }
         }
 
-        //public override ContainerBuilder SetupFileProcessorContainer() {
+        public override ContainerBuilder SetupFileProcessorContainer()
+        {
+            this.AdditionalVariables[ContainerType.FileProcessor] = new Dictionary<String, String>
+            {
+                ["AppSettings:HttpClientIgnoreCertificateErrors"] = "true"
+            };
 
-        //    if (this.IntegrationTestCertificate is null)
-        //    {
-        //        throw new InvalidOperationException("Integration test certificate was not initialised before FileProcessor container setup.");
-        //    }
-
-        //    var variables = new Dictionary<String, String>()
-        //    {
-        //        { "AppSettings:FileProfilePollingWindowInSeconds", "5" },
-        //        { "ASPNETCORE_URLS", $"https://*:{DockerPorts.FileProcessorDockerPort}" },
-        //        { "ServiceOptions:KestrelOptions:Path", this.IntegrationTestCertificate.GetContainerCertificatePath() },
-        //        { "ServiceOptions:KestrelOptions:Password", this.IntegrationTestCertificate.Password },
-        //        { "HealthMonitoring:Service:HealthUrl", $"https://localhost:{DockerPorts.FileProcessorDockerPort}/healthui" }
-        //    };
-
-        //    this.AdditionalVariables[ContainerType.FileProcessor] = variables;
-        //    return base.SetupFileProcessorContainer()
-        //        .WithResourceMapping(this.IntegrationTestCertificate.CertificateDirectory,
-        //                             this.IntegrationTestCertificate.ContainerCertificateDirectory)
-        //        .WithOutputConsumer(Consume.RedirectStdoutAndStderrToConsole());
-        //}
+            return base.SetupFileProcessorContainer();
+        }
 
         //public override ContainerBuilder SetupTransactionProcessorContainer()
        // {
