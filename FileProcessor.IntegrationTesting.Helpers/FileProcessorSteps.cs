@@ -53,7 +53,9 @@ public class FileProcessorSteps
                         {
                             Result<FileDetails> getFileResult =
                                 await this.FileProcessorClient.GetFile(accessToken, estateDetails.EstateDetails.EstateId, fileId, CancellationToken.None);
-                            getFileResult.IsSuccess().ShouldBeTrue();
+                            getFileResult.IsSuccess().ShouldBeTrue(
+                                $"GetFile failed for file {fileId} in estate {estateDetails.EstateDetails.EstateId}: "
+                                + (getFileResult.GetErrorMessage() ?? "The API returned no error details."));
                             FileDetails? fileDetails = getFileResult.GetValueOrThrow();
                             fileDetails.ShouldNotBeNull();
 

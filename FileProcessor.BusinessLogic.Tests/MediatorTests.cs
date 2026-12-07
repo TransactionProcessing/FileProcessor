@@ -58,7 +58,7 @@ namespace FileProcessor.BusinessLogic.Tests
             services.IncludeRegistry(new MiddlewareRegistry(configuration,hostingEnvironment.Instance()));
             services.IncludeRegistry<FileRegistry>();
             services.IncludeRegistry<MiscRegistry>();
-            services.IncludeRegistry<ClientRegistry>();
+            services.IncludeRegistry(new ClientRegistry(hostingEnvironment.Instance()));
             services.IncludeRegistry<SerialiserRegistry>();
 
             using Container container = new Container(services);
