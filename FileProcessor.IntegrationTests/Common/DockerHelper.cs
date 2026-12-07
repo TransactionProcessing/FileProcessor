@@ -75,11 +75,11 @@ namespace FileProcessor.IntegrationTests.Common
 
         public override ContainerBuilder SetupFileProcessorContainer()
         {
-            this.AdditionalVariables[ContainerType.FileProcessor] = new Dictionary<String, String>
-            {
-                ["ASPNETCORE_ENVIRONMENT"] = "IntegrationTest",
-                ["AppSettings:HttpClientIgnoreCertificateErrors"] = "true"
-            };
+            //this.AdditionalVariables[ContainerType.FileProcessor] = new Dictionary<String, String>
+            //{
+            //    ["ASPNETCORE_ENVIRONMENT"] = "IntegrationTest",
+            //    //["AppSettings:HttpClientIgnoreCertificateErrors"] = "true"
+            //};
 
             return base.SetupFileProcessorContainer();
         }

@@ -19,19 +19,12 @@ public class ClientRegistry : ServiceRegistry
 {
     #region Constructors
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ClientRegistry"/> class.
-    /// </summary>
-    public ClientRegistry() : this(false) { }
+    public ClientRegistry(IHostEnvironment environment) {
 
-    public ClientRegistry(IHostEnvironment environment) : this(environment.IsEnvironment("IntegrationTest")) { }
-
-    private ClientRegistry(Boolean isIntegrationTestEnvironment) {
         this.AddHttpContextAccessor();
-        Boolean httpClientIgnoreCertificateErrors = isIntegrationTestEnvironment &&
-            ConfigurationReader.GetValueOrDefault<Boolean>("AppSettings", "HttpClientIgnoreCertificateErrors", false);
+        Boolean httpClientIgnoreCertificateErrors = environment.IsEnvironment("IntegrationTest");
         this.RegisterHttpClient<ISecurityServiceClient, SecurityServiceClient>(ignoreCertificateErrors: httpClientIgnoreCertificateErrors);
-        this.RegisterHttpClient<ITransactionProcessorClient, TransactionProcessorClient>();
+        this.RegisterHttpClient<ITransactionProcessorClient, TransactionProcessorClient>(ignoreCertificateErrors: httpClientIgnoreCertificateErrors);
 
         Func<String, String> resolver(IServiceProvider container) => serviceName => { return ConfigurationReader.GetBaseServerUri(serviceName).OriginalString; };
         
