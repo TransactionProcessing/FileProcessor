@@ -96,6 +96,7 @@ public class Program
             // Add any other sources you want the endpoint to include here.
 
         });
+        builder.Configuration.AddEnvironmentVariables();
 
         ConfigurationReader.Initialise((IConfigurationRoot)builder.Configuration);
         builder.Services.AddHostedService<FileProfileDirectoryRefreshService>();
