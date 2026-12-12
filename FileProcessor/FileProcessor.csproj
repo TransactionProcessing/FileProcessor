@@ -22,6 +22,7 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.OpenApi" />
     <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="TransactionProcessing.ConfigurationService" />
     <PackageReference Include="TransactionProcessing.Shared" />
       <PackageReference Include="NLog.Extensions.Logging" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
@@ -43,16 +44,14 @@
 
   <Target Name="CopyApiXmlDocumentationToOutput" AfterTargets="Build">
     <ItemGroup>
-      <ApiXmlDocumentation Include="$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml"
-                           Condition="Exists('$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml')" />
+      <ApiXmlDocumentation Include="$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml" Condition="Exists('$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml')" />
     </ItemGroup>
     <Copy SourceFiles="@(ApiXmlDocumentation)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
 
   <Target Name="CopyApiXmlDocumentationToPublish" AfterTargets="Publish">
     <ItemGroup>
-      <ApiXmlDocumentation Include="$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml"
-                           Condition="Exists('$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml')" />
+      <ApiXmlDocumentation Include="$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml" Condition="Exists('$(MSBuildProjectDirectory)\..\FileProcessor.DataTransferObjects\bin\$(Configuration)\net11.0\FileProcessor.DataTransferObjects.xml')" />
     </ItemGroup>
     <Copy SourceFiles="@(ApiXmlDocumentation)" DestinationFolder="$(PublishDir)" SkipUnchangedFiles="true" />
   </Target>

@@ -70,11 +70,11 @@ namespace FileProcessor.IntegrationTests.Common
             if (scenarioTitle.Contains("file profile", StringComparison.OrdinalIgnoreCase))
             {
                 return DockerServices.KurrentDb | DockerServices.FileProcessor | DockerServices.SecurityService |
-                       DockerServices.SqlServer | DockerServices.TransactionProcessor;
+                       DockerServices.SqlServer | DockerServices.TransactionProcessor | DockerServices.ConfigurationService;
             }
 
             return DockerServices.KurrentDb | DockerServices.FileProcessor | DockerServices.MessagingService |
-                   DockerServices.SecurityService | DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor;
+                   DockerServices.SecurityService | DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor | DockerServices.ConfigurationService;
         }
 
         [AfterScenario]
