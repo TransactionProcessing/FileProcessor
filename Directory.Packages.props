@@ -15,7 +15,7 @@
     <PackageVersion Include="Imposter" Version="1.0.13" />
     <PackageVersion Include="Lamar" Version="16.0.0" />
     <PackageVersion Include="Lamar.Microsoft.DependencyInjection" Version="16.0.0" />
-    <PackageVersion Include="MessagingService.IntegrationTesting.Helpers" Version="2026.11.2.173" />
+    <PackageVersion Include="MessagingService.IntegrationTesting.Helpers" Version="2026.11.2.174" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
@@ -38,25 +38,26 @@
     <PackageVersion Include="Reqnroll.NUnit" Version="3.3.4" />
     <PackageVersion Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
     <PackageVersion Include="Sentry.AspNetCore" Version="7.0.1" />
-    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.1" />
+    <PackageVersion Include="TransactionProcessing.ClientProxyBase" Version="2026.12.4" />
     <PackageVersion Include="SharpCompress" Version="0.50.10" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
-    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.Shared.DomainDrivenDesign" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.Shared.EventStore" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.1" />
-    <PackageVersion Include="SecurityService.Client" Version="2026.11.2.224" />
-    <PackageVersion Include="SecurityService.IntegrationTesting.Helpers" Version="2026.11.2.224" />
+    <PackageVersion Include="TransactionProcessing.ConfigurationService" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared.DomainDrivenDesign" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared.EventStore" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.4" />
+    <PackageVersion Include="SecurityService.Client" Version="2026.11.2.225" />
+    <PackageVersion Include="SecurityService.IntegrationTesting.Helpers" Version="2026.11.2.225" />
     <PackageVersion Include="System.IO.Abstractions" Version="23.0.1" />
     <PackageVersion Include="System.IO.Abstractions.TestingHelpers" Version="23.0.1" />
     <!-- ApiDefaults 2026.11.4 pulls Microsoft.OpenApi 3, which Asp.Versioning.OpenApi 10.2.3 does not support. -->
-    <PackageVersion Include="TransactionProcessing.ApiDefaults" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.1" />
-    <PackageVersion Include="TransactionProcessor.Client" Version="2026.11.2.453" />
-    <PackageVersion Include="TransactionProcessor.Database" Version="2026.11.2.453" />
-    <PackageVersion Include="TransactionProcessor.IntegrationTesting.Helpers" Version="2026.11.2.453" />
+    <PackageVersion Include="TransactionProcessing.ApiDefaults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessor.Client" Version="2026.11.2.459" />
+    <PackageVersion Include="TransactionProcessor.Database" Version="2026.11.2.459" />
+    <PackageVersion Include="TransactionProcessor.IntegrationTesting.Helpers" Version="2026.11.2.459" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
   </ItemGroup>

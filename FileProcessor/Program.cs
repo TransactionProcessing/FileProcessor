@@ -34,8 +34,10 @@ using ILogger = Microsoft.Extensions.Logging.ILogger;
 using TransactionProcessing.Shared.EventStore.Aggregate;
 using TransactionProcessing.Shared.EventStore.SubscriptionWorker;
 using System.IO.Abstractions;
+using System.Net.Http;
 using TransactionProcessing.ApiDefaults;
 using TransactionProcessing.CertificateDefaults;
+using TransactionProcessing.ConfigurationService;
 using TransactionProcessing.UnionResults.AspNetCore;
 
 namespace FileProcessor;
@@ -68,8 +70,33 @@ public class Program
         builder.Host.UseLamar();
         builder.Logging.AddConsole();
         builder.Logging.AddNLog();
+        bool isIntegrationTest = builder.Environment.IsEnvironment("IntegrationTest");
+        IReadOnlySet<IConfigurationProvider> trackedProviders = builder.Configuration.TrackConfigurationProviders(configuration => {
+            configuration.AddConfigurationService(options => {
+                string? configServiceUrl = Environment.GetEnvironmentVariable("CONFIG_SERVICE_URL");
+                string baseAddress = string.IsNullOrWhiteSpace(configServiceUrl)
+                    ? configuration["ConfigurationHost:BaseAddress"]!
+                    : configServiceUrl;
+                options.BaseAddress = new Uri(baseAddress);
+                options.ServiceId = configuration["ConfigurationHost:ServiceId"]!;
+                options.ApiKey = configuration["ConfigurationHost:ApiKey"]!;
 
-        ConfigureApplicationConfiguration(builder, assemblyDirectory);
+                if (isIntegrationTest) {
+                    options.HttpClient = new HttpClient(new HttpClientHandler {
+                                                                                  ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
+                                                                              });
+                }
+            });
+
+            configuration.AddInMemoryCollection(new Dictionary<string, string?> {
+                                                                                    ["HealthMonitoring:Service:Version"] =
+                                                                                        Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "0.0.0.0"
+                                                                                });
+
+            // Add any other sources you want the endpoint to include here.
+
+        });
+
         ConfigurationReader.Initialise((IConfigurationRoot)builder.Configuration);
         builder.Services.AddHostedService<FileProfileDirectoryRefreshService>();
 
@@ -94,7 +121,6 @@ public class Program
         builder.WebHost.ConfigureTransactionProcessingHttps();
         builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = UploadFileSettings.GetMaximumMultipartRequestSizeBytes();
-            options.ListenAnyIP(5009, listenOptions => listenOptions.UseHttps());
         });
 
         if (builder.Configuration.GetSection("SentryConfiguration").Exists() && builder.Environment.IsDevelopment() == false)
@@ -114,29 +140,11 @@ public class Program
         WebApplication app = builder.Build();
         StringSerialiser.Initialise(app.Services.GetRequiredService<IStringSerialiser>());
 
-        ConfigurePipeline(app);
+        ConfigurePipeline(app, trackedProviders);
         app.Run();
     }
 
-    private static void ConfigureApplicationConfiguration(WebApplicationBuilder builder, string assemblyDirectory)
-    {
-        IWebHostEnvironment environment = builder.Environment;
-        builder.Configuration.SetBasePath(assemblyDirectory)
-            .AddJsonFile("hosting.json", optional: true)
-            .AddJsonFile($"hosting.{environment.EnvironmentName}.json", optional: true)
-            .AddJsonFile("/home/txnproc/config/appsettings.json", optional: true, reloadOnChange: true)
-            .AddJsonFile($"/home/txnproc/config/appsettings.{environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
-            .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
-            .AddJsonFile($"appsettings.{environment.EnvironmentName}.json", optional: true, reloadOnChange: true)
-            .AddJsonFile("/home/txnproc/config/appsettings.local.json", optional: true, reloadOnChange: true)
-            .AddEnvironmentVariables()
-            .AddInMemoryCollection(new Dictionary<string, string>
-            {
-                ["HealthMonitoring:Service:Version"] = Assembly.GetEntryAssembly()?.GetName().Version?.ToString() ?? "0.0.0.0"
-            });
-    }
-
-    private static void ConfigurePipeline(WebApplication app)
+    private static void ConfigurePipeline(WebApplication app, IReadOnlySet<IConfigurationProvider> trackedProviders)
     {
         if (app.Environment.IsDevelopment())
         {
@@ -162,6 +170,8 @@ public class Program
         app.MapFileImportLogEndpoints();
         app.MapFileProfileEndpoints();
         app.MapMigrationEndpoints();
+        app.MapConfigurationEndpoint(trackedProviders);
+
         // Liveness details for every registered health check.
         app.MapHealthChecks("health", new HealthCheckOptions
         {

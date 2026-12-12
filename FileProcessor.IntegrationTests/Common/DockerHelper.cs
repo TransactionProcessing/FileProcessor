@@ -59,6 +59,17 @@ namespace FileProcessor.IntegrationTests.Common
 
         #region Methods
 
+        public override Dictionary<String, String> GetAdditionalVariables(ContainerType containerType) {
+            Dictionary<String, String> variables = base.GetAdditionalVariables(containerType);
+            if (containerType == ContainerType.CallbackHandler) {
+                variables["ASPNETCORE_ENVIRONMENT"] = "IntegrationTest";
+            }
+
+            variables["CONFIG_SERVICE_URL"] = $"https://{this.ConfigServiceContainerName}:{DockerPorts.ConfigServiceDockerPort}";
+
+            return variables;
+        }
+
         public override async Task CreateSubscriptions(CancellationToken cancellationToken){
             List<(String streamName, String groupName, Int32 maxRetries)> subscriptions = new();
             subscriptions.AddRange(MessagingService.IntegrationTesting.Helpers.SubscriptionsHelper.GetSubscriptions());
