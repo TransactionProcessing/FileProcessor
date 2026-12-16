@@ -54,7 +54,7 @@
     <PackageVersion Include="System.IO.Abstractions.TestingHelpers" Version="23.0.1" />
     <!-- ApiDefaults 2026.11.4 pulls Microsoft.OpenApi 3, which Asp.Versioning.OpenApi 10.2.3 does not support. -->
     <PackageVersion Include="TransactionProcessing.ApiDefaults" Version="2026.12.4" />
-    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.CertificateDefaults" Version="2026.12.5" />
     <PackageVersion Include="TransactionProcessor.Client" Version="2026.11.2.459" />
     <PackageVersion Include="TransactionProcessor.Database" Version="2026.11.2.459" />
     <PackageVersion Include="TransactionProcessor.IntegrationTesting.Helpers" Version="2026.11.2.459" />
