@@ -119,6 +119,7 @@ public class Program
         {
             throw new InvalidOperationException("Configure ASPNETCORE_URLS or urls before starting FileProcessor.");
         }
+        CertificateRotationDefaults.EnableUnlessConfigured(builder.Configuration);
         builder.WebHost.ConfigureTransactionProcessingHttps();
         builder.WebHost.ConfigureKestrel(options => {
             options.Limits.MaxRequestBodySize = UploadFileSettings.GetMaximumMultipartRequestSizeBytes();
