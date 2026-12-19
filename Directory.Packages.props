@@ -42,10 +42,10 @@
     <PackageVersion Include="SharpCompress" Version="0.50.10" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="TransactionProcessing.ConfigurationService" Version="2026.12.4" />
-    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.4" />
-    <PackageVersion Include="TransactionProcessing.Shared.DomainDrivenDesign" Version="2026.12.4" />
-    <PackageVersion Include="TransactionProcessing.Shared.EventStore" Version="2026.12.4" />
-    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.4" />
+    <PackageVersion Include="TransactionProcessing.Shared" Version="2026.12.6" />
+    <PackageVersion Include="TransactionProcessing.Shared.DomainDrivenDesign" Version="2026.12.6" />
+    <PackageVersion Include="TransactionProcessing.Shared.EventStore" Version="2026.12.6" />
+    <PackageVersion Include="TransactionProcessing.Shared.IntegrationTesting" Version="2026.12.6" />
     <PackageVersion Include="TransactionProcessing.UnionResults" Version="2026.12.4" />
     <PackageVersion Include="TransactionProcessing.UnionResults.AspNetCore" Version="2026.12.4" />
     <PackageVersion Include="SecurityService.Client" Version="2026.11.2.225" />
