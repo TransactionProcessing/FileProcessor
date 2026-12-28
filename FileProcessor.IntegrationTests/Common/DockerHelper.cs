@@ -182,15 +182,6 @@ namespace FileProcessor.IntegrationTests.Common
             String TransactionProcessorBaseAddressResolver(String api) => $"https://127.0.0.1:{this.HostPorts[ContainerType.TransactionProcessor]}";
             String TestHostServiceBaseAddressResolver(String api) => $"https://127.0.0.1:{this.HostPorts[ContainerType.TestHost]}";
 
-            HttpClientHandler clientHandler = new HttpClientHandler{
-                                                                       ServerCertificateCustomValidationCallback = (message,
-                                                                                                                    certificate2,
-                                                                                                                    arg3,
-                                                                                                                    arg4) => {
-                                                                                                                       return true;
-                                                                                                                   }
-                                                                   };
-
             var httpMessageHandler = new SocketsHttpHandler{
                                                                SslOptions ={
                                                                                RemoteCertificateValidationCallback = (sender,
@@ -203,9 +194,14 @@ namespace FileProcessor.IntegrationTests.Common
             this.SecurityServiceClient = new SecurityServiceClient(SecurityServiceBaseAddressResolver, httpClient, Serialise, Deserialise);
             this.FileProcessorClient = new FileProcessorClient(FileProcessorBaseAddressResolver, httpClient, Serialise, Deserialise);
             this.TransactionProcessorClient = new TransactionProcessorClient(TransactionProcessorBaseAddressResolver, httpClient, Serialise, Deserialise);
-            this.TestHostHttpClient = new HttpClient(clientHandler);
-            this.TestHostHttpClient.BaseAddress = new Uri($"https://127.0.0.1:{this.HostPorts[ContainerType.TestHost]}");
-            this.AgencyBankingClient = new AgencyBankingClient(TestHostServiceBaseAddressResolver, httpClient, Serialise_CamelCase, this.Deserialise_CamelCase);
+            if (dockerServices.HasFlag(DockerServices.TestHost)) {
+                HttpClientHandler clientHandler = new HttpClientHandler {
+                    ServerCertificateCustomValidationCallback = (message, certificate, chain, errors) => true
+                };
+                this.TestHostHttpClient = new HttpClient(clientHandler);
+                this.TestHostHttpClient.BaseAddress = new Uri($"https://127.0.0.1:{this.HostPorts[ContainerType.TestHost]}");
+                this.AgencyBankingClient = new AgencyBankingClient(TestHostServiceBaseAddressResolver, httpClient, Serialise_CamelCase, this.Deserialise_CamelCase);
+            }
             
             this.ProjectionManagementClient = new KurrentDBProjectionManagementClient(this.ConfigureKurrentDbSettings());
 
