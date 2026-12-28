@@ -47,12 +47,9 @@ namespace FileProcessor.IntegrationTests.Common
 
             await Setup.GlobalSetup(this.TestingContext.DockerHelper);
 
-            this.TestingContext.DockerHelper.DockerCredentials = Setup.DockerCredentials;
             this.TestingContext.DockerHelper.SqlCredentials = Setup.SqlCredentials;
-            this.TestingContext.DockerHelper.SqlServerContainerName = "sharedsqlserver";
 
             this.TestingContext.DockerHelper.SetImageDetails(ContainerType.FileProcessor, ("fileprocessor", false));
-            //this.TestingContext.DockerHelper.SetImageDetails(ContainerType.TestHost, ("testhosts", false));
 
             this.TestingContext.Logger = logger;
             this.TestingContext.Logger.LogInformation("About to Start Containers for Scenario Run");
@@ -70,11 +67,12 @@ namespace FileProcessor.IntegrationTests.Common
             if (scenarioTitle.Contains("file profile", StringComparison.OrdinalIgnoreCase))
             {
                 return DockerServices.KurrentDb | DockerServices.FileProcessor | DockerServices.SecurityService |
-                       DockerServices.SqlServer | DockerServices.TransactionProcessor | DockerServices.ConfigurationService;
+                       DockerServices.SqlServer | DockerServices.TransactionProcessor | DockerServices.ConfigurationService | DockerServices.SubscriptionService;
             }
 
             return DockerServices.KurrentDb | DockerServices.FileProcessor | DockerServices.MessagingService |
-                   DockerServices.SecurityService | DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor | DockerServices.ConfigurationService;
+                   DockerServices.SecurityService | DockerServices.SqlServer | DockerServices.TestHost | DockerServices.TransactionProcessor 
+                   | DockerServices.ConfigurationService | DockerServices.SubscriptionService;
         }
 
         [AfterScenario]
